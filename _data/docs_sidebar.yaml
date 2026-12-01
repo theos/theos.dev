@@ -71,6 +71,8 @@
       link: /docs/Parallel-Building.html
     - title: arm64e Deployment
       link: /docs/arm64e-Deployment.html
+    - title: 32-bit Deployment
+      link: /docs/32-bit-Deployment.html
     - title: License
       link: /docs/License.html
 
