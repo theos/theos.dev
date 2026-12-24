@@ -35,7 +35,7 @@ Add a host entry to `~/.ssh/config` and point `THEOS_DEVICE_IP` at its alias:
 
 ```sshconfig
 Host legacy-iphone
-  HostName <device-ip>
+  HostName <device-name>.local
   User root
   HostKeyAlgorithms +ssh-rsa
   PubkeyAcceptedAlgorithms +ssh-rsa
