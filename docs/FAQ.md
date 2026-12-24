@@ -27,3 +27,24 @@ See [here](/docs/NIC.html#nicrc) for more details on `nicrc`.
 
 ## How do I use Swift in my projects?
 This information has moved to the [Swift](/docs/Swift.html) page.
+
+## Installing to a device that only accepts `ssh-rsa` fails. How do I fix it?
+OpenSSH 8.8 and later disable the SHA-1 `ssh-rsa` signature algorithm by default, which includes macOS 13 Ventura and newer. Older jailbreak SSH servers, such as Cydia's OpenSSH 6.7p1 or Dropbear older than 2020.79, only support `ssh-rsa`, so `make install` fails to connect.
+
+Add a host entry to `~/.ssh/config` and point `THEOS_DEVICE_IP` at its alias:
+
+```sshconfig
+Host legacy-iphone
+  HostName <device-name>.local
+  User root
+  HostKeyAlgorithms +ssh-rsa
+  PubkeyAcceptedAlgorithms +ssh-rsa
+```
+
+`HostName` can be a hostname (such as the device's `.local` Bonjour name) or an IP address. Use whichever stays reachable for your device.
+
+```bash
+export THEOS_DEVICE_IP=legacy-iphone
+```
+
+Scoping the algorithms to one host keeps the weaker signature algorithm off for every other server. Modern devices, such as those on Procursus-based jailbreaks, don't need these options.

@@ -610,7 +610,7 @@ The various public (i.e., configurable) variable types are as follows:
   - User to use when installing to target device (default: `root`)
 
 - THEOS_DEVICE_IP (num)
-  - IP to use when installing to target device
+  - IP or SSH host alias to use when installing to target device (aliases are resolved via `~/.ssh/config`)
 
 - THEOS_DEVICE_PORT (num)
   - Port to use when installing to target device
