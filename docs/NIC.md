@@ -112,7 +112,7 @@ The first matching file is sourced:
 
 ### Theos Reference
 * **`link_theos`** *bool*. Whether to use a `theos` symlink that points to the location of Theos, or to rely on the `$THEOS` environment variable. The default is `0`. This is changed from the original Theos, which uses a default of `1`. If this is undesirable, you may set this back to `1`.
-* **`ignore_parent_theos`** *bool*. When `link_theos` is set to `1`, and an instance is being created within a parent instance, use the destination of the parent `theos` symlink when creating the child one. If `ignore_parent_theos` is set to `0`, the value of `$THEOS` will be used instead. The default is `0`.
+* **`ignore_parent_theos`** *bool*. When `link_theos` is set to `1`, and an instance is being created within a parent instance, setting `ignore_parent_theos` to `0` uses the destination of the parent `theos` symlink when creating the child one. If `ignore_parent_theos` is set to `1`, the value of `$THEOS` will be used instead. The default is `0`.
 
 ## Building templates
 Templates are in the `.nic.tar` format – a standard tar archive with a layout recognisable by NIC.
