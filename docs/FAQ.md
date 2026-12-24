@@ -41,6 +41,8 @@ Host legacy-iphone
   PubkeyAcceptedAlgorithms +ssh-rsa
 ```
 
+`HostName` can be a hostname (such as the device's `.local` Bonjour name) or an IP address. Use whichever stays reachable for your device.
+
 ```bash
 export THEOS_DEVICE_IP=legacy-iphone
 ```
