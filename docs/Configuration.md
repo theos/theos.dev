@@ -76,11 +76,11 @@ Such variables include:
     - Defines start of command user wants printed after it has run
 
 - `$(ECHO_NOTHING)`
-    - Defines start of command user wants printed after it has run
+    - Defines start of command to run silently unless verbosity is enabled
         - Note that when verbosity is enabled, `set -o pipefail` is run beforehand
 
 - `$(ECHO_END)`
-    - Defines end of command user wrapped in `$(ECHO_BEGIN)` or `$(ECHO_NOTHNG)`
+    - Defines end of command user wrapped in `$(ECHO_BEGIN)` or `$(ECHO_NOTHING)`
 
 - `$(STDERR_NULL_REDIRECT)`
     - Defined as `2> /dev/null`
@@ -208,9 +208,9 @@ ifeq ($(variable), $(variable-to-check-against))
     something=0
 else ifneq ($(variable2), $(variable-to-check-against))
     something=1
-else ifdef ($(variable3))
+else ifdef variable3
     something=2
-else ifndef ($(variable4))
+else ifndef variable4
     something=3
 else
     something=4
