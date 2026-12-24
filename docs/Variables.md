@@ -297,7 +297,7 @@ The various public (i.e., configurable) variable types are as follows:
   - Used to specify the version of the .sdk to use for the current target platform's isysroot
     - e.g., 'INCLUDE_SDKVERSION = 14.0' targeting 'iphone' => THEOS_SDKS_PATH/iPhoneOS14.0.sdk
   - Can be configured on an architecture-specific basis
-    - e.g., INCLUDE_SDKVERSION_arm64, INCLUDE_SDKVERSIONarm64e, etc.
+    - e.g., INCLUDE_SDKVERSION_arm64, INCLUDE_SDKVERSION_arm64e, etc.
 
 - TARGET_OS_DEPLOYMENT_VERSION (num)
   - Used to specify the deployment version for your target platform
@@ -564,7 +564,7 @@ The various public (i.e., configurable) variable types are as follows:
 
 - THEOS_PACKAGE_INSTALL_PREFIX (str)
   - File path prefix to add to the install path (i.e., `/var/mobile/thing.txt` -> `$(THEOS_PACKAGE_INSTALL_PREFIX)/var/mobile/thing.txt`)
-  - Dependent on THEOS_PACKAGE_SCHEME unless explicitly set (default: `blank for rootful and "/var/jb/" for rootless`)
+  - Dependent on THEOS_PACKAGE_SCHEME unless explicitly set (default: `blank for rootful and "/var/jb" for rootless`)
   - Note that this is passed to the compiler and can thus be used in your code
 
 - THEOS_STAGING_DIR (str)
@@ -650,7 +650,7 @@ The various public (i.e., configurable) variable types are as follows:
 - THEOS_PLATFORM_DEB_COMPRESSION_LEVEL (num)
   - Compression level to use with `dm.pl` (Theos' `dpkg-deb` drop-in)
   - Allowed levels are 0 to 9
-    - Default is 9 for bzip2, 6 for others, and 0 is equivalent to cat
+    - Default is 1 for debug builds and 9 when `FINALPACKAGE=1` (0 is equivalent to cat)
     - See https://github.com/theos/dm.pl#options
 
 - THEOS_PLATFORM_DEB_COMPRESSION_TYPE (str)

@@ -27,5 +27,7 @@ Information regarding the various parts of Theos' internal structure:
   * **logos/**: The files for [Logos](https://github.com/theos/logos).
   * **mod/**: Provided modules that are enabled selectively for enhanced functionality.
   * **nic/**: The files for [NIC](/docs/NIC.html).
+  * **orion/**: The files for [Orion](https://orion.theos.dev/).
+  * **swift-support/**: Supporting Swift tools used by Theos during Swift compilation.
   * **templates/**: [Built-in templates](https://github.com/theos/templates) that may be used to scaffold new projects using [NIC](/docs/NIC.html).
 * **Prefix.pch**: The prefix header imported into the compilation process for all C-based languages. Provides macros and imports of frameworks for legacy projects.
