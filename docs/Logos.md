@@ -17,5 +17,6 @@ Options:
   [-c|--config]         Modify Logos' configuration (MobileSubstrate, default)
      -c generator=[internal|libhooker|MobileSubstrate]
      -c warnings=[default|error|none]
+     -c typed_self=[0|1]
   [-h|--help]           Display this page
 ```

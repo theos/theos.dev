@@ -60,6 +60,15 @@ Set a logos configuration flag.
 			<td>yaml</td>
 			<td>dump the internal parse tree in YAML format</td>
 		</tr>
+		<tr>
+			<td rowspan="2">typed_self</td>
+			<td>0</td>
+			<td>default. When a class is resolved through an expression, declare <code>self</code> as <code>id</code>.</td>
+		</tr>
+		<tr>
+			<td>1</td>
+			<td>declare <code>self</code> as the hook name followed by <code>*</code>. The hook name must match an <code>@interface</code> visible to the compiler. Dotted Swift class hooks still use <code>id</code>, because the rewritten name is not the class name.</td>
+		</tr>
 	</tbody>
 </table>
 
@@ -317,6 +326,7 @@ If not specified, the sigil defaults to `-`, to substitute the class itself.
 If not specified, the metaclass is derived from the class.
 
 The class name replacement is specially useful for classes that contain characters that can't be used as the class name token for the [%hook](#hook) directive, such as spaces and dots.
+When a class expression is substituted, Logos declares `self` as `id`. Enable [`typed_self`](#config) to declare `self` as the hook name instead.
 
 Example:
 
