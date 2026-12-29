@@ -18,6 +18,8 @@ Commands in Theos are implemented as Makefile targets, and are executed by using
 
 You most frequently want to use **`make do`** to build your latest changes, stage and package it up, and install on your configured device. This is a shortcut for `make package install`.
 
+`$THEOS_DEVICE_IP` may be an IP address, a hostname, or an [SSH host alias](/docs/FAQ.html#how-do-i-avoid-checking-the-device-ip-address-before-every-install). `$THEOS_DEVICE_PORT` is optional; SSH uses the alias `Port`, or 22, when it is unset.
+
 ### Useful commands
 
 | Command | Description |
