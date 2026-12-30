@@ -28,6 +28,65 @@ See [here](/docs/NIC.html#nicrc) for more details on `nicrc`.
 ## How do I use Swift in my projects?
 This information has moved to the [Swift](/docs/Swift.html) page.
 
+## How do I avoid checking the device IP address before every install?
+A device's Wi-Fi IP address can change. Its Bonjour name stays the same, so you can point an SSH host alias at that name and reuse the alias for every install.
+
+Add a host entry to `~/.ssh/config`:
+
+```sshconfig
+Host iphone
+  HostName <device-name>.local
+  User root
+```
+
+`HostName` can be a hostname (such as the device's `.local` Bonjour name) or an IP address. Use whichever stays reachable for your device.
+
+Then set `THEOS_DEVICE_IP` to the alias. Keep a default in your shell profile or in [`~/.config/theos/rc.mk`](/docs/Configuration.html#config-file):
+
+```bash
+export THEOS_DEVICE_IP=iphone
+```
+
+Leave `THEOS_DEVICE_PORT` unset unless you need to override the port SSH would use. Keep the device address out of the project Makefile so other people can build the project.
+
+## How do I install to more than one device?
+Add an SSH host alias for each device in `~/.ssh/config`:
+
+```sshconfig
+Host iphone-se
+  HostName iPhone-SE.local
+  User root
+
+Host iproxy
+  HostName localhost
+  Port 2222
+  User root
+```
+
+`HostName` can be a hostname (such as the device's `.local` Bonjour name) or an IP address. Set `THEOS_DEVICE_IP` to the alias of the device you want to use. Keep a default in your shell profile or in [`~/.config/theos/rc.mk`](/docs/Configuration.html#config-file):
+
+```bash
+export THEOS_DEVICE_IP=iphone-se
+```
+
+To target a different device for a single command, pass the alias to `make`:
+
+```bash
+make do THEOS_DEVICE_IP=iproxy
+```
+
+Leave `THEOS_DEVICE_PORT` unset when the alias already sets `Port`. A value in the environment overrides the port from SSH config.
+
+To install the last built package on several devices, loop over the aliases:
+
+```bash
+for device in iphone-se iproxy; do
+  make install THEOS_DEVICE_IP="$device"
+done
+```
+
+Keep device addresses out of the project Makefile so other people can build the project.
+
 ## Installing to a device that only accepts `ssh-rsa` fails. How do I fix it?
 OpenSSH 8.8 and later disable the SHA-1 `ssh-rsa` signature algorithm by default, which includes macOS 13 Ventura and newer. Older jailbreak SSH servers, such as Cydia's OpenSSH 6.7p1 or Dropbear older than 2020.79, only support `ssh-rsa`, so `make install` fails to connect.
 
